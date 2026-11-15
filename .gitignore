@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Data
+data/raw/*
+data/processed/*
+
+# Large model artifacts
+*.pkl
+*.npz
+
+# Notebook checkpoints
+.ipynb_checkpoints/
