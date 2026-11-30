@@ -1,0 +1,4 @@
+baseline,matched_rows,matched_weeks,rf_alerts,baseline_alerts,rf_true_positives,baseline_true_positives,difference_true_positives
+Same as last week,197,21,103,103,17,9,8
+Same week last year,140,15,73,73,14,7,7
+Any case last week,197,21,103,103,17,14,3

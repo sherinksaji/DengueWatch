@@ -1,0 +1,4 @@
+comparison,rows,weeks,positives,pr_auc_difference,ci_lower,ci_upper,valid_bootstrap_samples
+Tuned Random Forest minus Same as last week,197,21,21,0.1657384125107092,0.07684527929413616,0.34177765243477415,1000
+Tuned Random Forest minus Same week last year,140,15,16,0.11541020011910548,0.04021113278137542,0.2742312977232564,1000
+Tuned Random Forest minus Any case last week,197,21,21,0.055729921283943856,-0.00581173016582844,0.2034384136165067,1000

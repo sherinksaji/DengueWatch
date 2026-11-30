@@ -1,0 +1,20 @@
+{
+  "evaluation_period": "2018-2019",
+  "primary_target": "Next-week new hotspot",
+  "hotspot_definition": "At least 3 dengue case locations",
+  "eligibility": "No hotspot in previous 3 weeks",
+  "metric": "Average Precision (PR-AUC)",
+  "full_validation_rows": 1940,
+  "full_validation_positives": 102,
+  "last_year_subset_rows": 1881,
+  "last_year_subset_positives": 100,
+  "missing_last_year_scores": 59,
+  "missing_value_policy": "Exclude missing scores; do not impute zero",
+  "baseline_score_columns": {
+    "Same as last week": "hot",
+    "Same week last year": "hot_last_year",
+    "Any case last week": "n_localities"
+  },
+  "comparison_rule": "Compare model PR-AUC only when evaluation rows match",
+  "independent_2020_test": "NOT EVALUATED"
+}

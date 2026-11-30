@@ -1,0 +1,25 @@
+{
+  "model_name": "Tuned Random Forest",
+  "model_class": "RandomForestScratch",
+  "feature_names": [
+    "n_localities",
+    "cases_lag1",
+    "cases_lag2",
+    "cases_lag3",
+    "cases_lag4",
+    "hot_lag3",
+    "hot_lag4",
+    "nearest_hot_km",
+    "hot_neighbours",
+    "week_sin",
+    "week_cos"
+  ],
+  "feature_count": 11,
+  "training_period": "2014-2017",
+  "validation_period": "2018-2019",
+  "test_period": "2020",
+  "test_status": "NOT EVALUATED",
+  "weekly_alert_budget": 5,
+  "validation_pr_auc": 0.190419,
+  "model_selection_status": "FROZEN"
+}

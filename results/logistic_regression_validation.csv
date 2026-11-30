@@ -1,0 +1,2 @@
+model,dataset,subset,n_observations,pr_auc,threshold,precision,recall,f1
+Logistic Regression Scratch,Validation 2018-2019,New hotspots,1940,0.19186890934939954,0.1,0.1891891891891892,0.5490196078431373,0.2814070351758794

@@ -1,0 +1,5 @@
+Model A,Model B,PR-AUC difference (A-B),95% CI lower,95% CI upper,Excludes zero,Valid resamples
+Tuned Random Forest,Logistic Regression,-0.0014503173285627113,-0.021388023397777935,0.016089244727199307,False,1000
+Tuned Gradient Boosting,Logistic Regression,-0.005291698608620332,-0.028886523313433374,0.021376372606514146,False,1000
+Tuned Gradient Boosting,Tuned Random Forest,-0.003841381280057621,-0.028012946173888283,0.02491647980546236,False,1000
+Tuned Gradient Boosting,Initial Gradient Boosting,0.046027902107495494,0.028260219251869553,0.07655340395134629,True,1000

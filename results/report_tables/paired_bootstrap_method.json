@@ -1,0 +1,15 @@
+{
+  "metric": "Average Precision (PR-AUC)",
+  "comparison": "Paired model A minus model B",
+  "resampling_unit": "Complete target week",
+  "bootstrap_resamples": 1000,
+  "random_seed": 42,
+  "confidence_interval": "Percentile 95%",
+  "validation_period": "2018-2019",
+  "validation_observations": 1940,
+  "validation_target_weeks": 83,
+  "validation_positive_cases": 102,
+  "comparisons": 4,
+  "interpretation": "Exploratory validation uncertainty estimates. Repeated validation inspection and multiple comparisons limit confirmatory interpretation.",
+  "independent_test_status": "NOT EVALUATED"
+}

@@ -1,0 +1,17 @@
+{
+  "primary_model": "Tuned Random Forest",
+  "primary_model_variable": "rf_tuned_model",
+  "reference_model": "Logistic Regression",
+  "reference_model_variable": "model_revised",
+  "selection_metric": "PR-AUC (Average Precision)",
+  "validation_period": "2018-2019",
+  "independent_test_period": "2020",
+  "independent_test_status": "NOT EVALUATED",
+  "weekly_alert_budget": 5,
+  "primary_validation_pr_auc": 0.190419,
+  "reference_validation_pr_auc": 0.191869,
+  "primary_true_positives_at_budget_5": 64,
+  "reference_true_positives_at_budget_5": 62,
+  "selection_status": "FROZEN",
+  "selection_reason": "Tuned Random Forest selected for its balanced validation PR-AUC, operational alert performance, probability accuracy and historically tuned hyperparameters. Performance differences against leading alternatives were not statistically conclusive."
+}

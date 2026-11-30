@@ -1,0 +1,15 @@
+
+fastapi
+uvicorn
+pandas
+numpy
+geopandas
+shapely
+pyproj
+pyogrio
+matplotlib
+requests
+folium
+scikit-learn
+pytest
+httpx2
