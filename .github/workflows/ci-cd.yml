@@ -117,6 +117,33 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Debug OIDC claims
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import base64
+          import urllib.request
+
+          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
+          token = os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
+
+          request = urllib.request.Request(
+              url + "&audience=sts.amazonaws.com",
+              headers={"Authorization": "Bearer " + token}
+          )
+
+          with urllib.request.urlopen(request) as response:
+              jwt = json.load(response)["value"]
+
+          payload = jwt.split(".")[1]
+          payload += "=" * (-len(payload) % 4)
+          claims = json.loads(base64.urlsafe_b64decode(payload))
+
+          for key in ["iss", "aud", "sub", "repository", "ref"]:
+              print(f"{key}: {claims.get(key)}")
+          PY
+
       - name: Authenticate with AWS using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -126,6 +153,7 @@ jobs:
       - name: Verify AWS identity
         run: aws sts get-caller-identity
 
+    
       - name: Package application
         run: |
           git archive --format=zip \
