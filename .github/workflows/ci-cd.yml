@@ -89,3 +89,97 @@ jobs:
       - name: Stop and remove container
         if: always()
         run: docker rm -f denguewatch-api || true
+
+
+  deploy:
+    name: Deploy to AWS Elastic Beanstalk
+    needs: [test, docker]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    concurrency:
+      group: denguewatch-deployment
+      cancel-in-progress: false
+
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      EB_APPLICATION_NAME: ${{ vars.EB_APPLICATION_NAME }}
+      EB_ENVIRONMENT_NAME: ${{ vars.EB_ENVIRONMENT_NAME }}
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      S3_PREFIX: ${{ vars.S3_PREFIX }}
+      VERSION_LABEL: denguewatch-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate with AWS using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Package application
+        run: |
+          git archive --format=zip \
+            --output=deployment.zip HEAD
+
+      - name: Upload deployment package to S3
+        run: |
+          aws s3 cp deployment.zip \
+            "s3://${S3_BUCKET}/${S3_PREFIX}/${VERSION_LABEL}.zip"
+
+      - name: Create Elastic Beanstalk application version
+        run: |
+          aws elasticbeanstalk create-application-version \
+            --application-name "$EB_APPLICATION_NAME" \
+            --version-label "$VERSION_LABEL" \
+            --source-bundle \
+            S3Bucket="$S3_BUCKET",S3Key="${S3_PREFIX}/${VERSION_LABEL}.zip"
+
+      - name: Deploy application version
+        run: |
+          aws elasticbeanstalk update-environment \
+            --environment-name "$EB_ENVIRONMENT_NAME" \
+            --version-label "$VERSION_LABEL"
+
+      - name: Wait for deployment completion
+        run: |
+          aws elasticbeanstalk wait environment-updated \
+            --environment-names "$EB_ENVIRONMENT_NAME"
+
+      - name: Verify deployed version
+        run: |
+          DEPLOYED_VERSION=$(aws elasticbeanstalk describe-environments \
+            --environment-names "$EB_ENVIRONMENT_NAME" \
+            --query 'Environments[0].VersionLabel' \
+            --output text)
+
+          test "$DEPLOYED_VERSION" = "$VERSION_LABEL"
+
+      - name: Retrieve application URL
+        run: |
+          DOMAIN=$(aws elasticbeanstalk describe-environments \
+            --environment-names "$EB_ENVIRONMENT_NAME" \
+            --query 'Environments[0].CNAME' \
+            --output text)
+
+          echo "APP_URL=http://${DOMAIN}" >> "$GITHUB_ENV"
+
+      - name: Verify live API health
+        run: |
+          curl --fail-with-body --show-error \
+            --retry 10 --retry-delay 5 --retry-all-errors \
+            "$APP_URL/health"
+
+      - name: Verify live model prediction
+        run: |
+          curl --fail-with-body --show-error \
+            "$APP_URL/predict?target_week=2020-03-23"
