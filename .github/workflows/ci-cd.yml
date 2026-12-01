@@ -38,3 +38,54 @@ jobs:
       - name: Run automated API tests
         run: |
           python -m pytest tests/test_api.py -v
+
+  docker:
+    name: Docker Build and Integration Tests
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build -t denguewatch-api:ci .
+
+      - name: Start Docker container
+        run: |
+          docker run -d \
+            --name denguewatch-api \
+            -p 8000:8000 \
+            denguewatch-api:ci
+
+      - name: Wait for API startup
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8000/health; then
+              echo "API is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "API failed to start"
+          exit 1
+
+      - name: Test health endpoint
+        run: |
+          curl --fail --show-error \
+            http://localhost:8000/health
+
+      - name: Test actual model prediction
+        run: |
+          curl --fail --show-error \
+            "http://localhost:8000/predict?target_week=2020-03-23"
+
+      - name: Display container logs
+        if: always()
+        run: docker logs denguewatch-api || true
+
+      - name: Stop and remove container
+        if: always()
+        run: docker rm -f denguewatch-api || true
