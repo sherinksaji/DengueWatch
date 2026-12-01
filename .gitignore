@@ -20,6 +20,9 @@ dengue-watch/
 data/raw/*
 data/processed/*
 
+# Required API inference data
+!data/raw/planning_areas.geojson
+
 # Large model artifacts
 *.pkl
 *.npz
