@@ -3,6 +3,7 @@
 .venv/
 venv/
 env/
+dengue-watch/
 
 # Python cache
 __pycache__/
@@ -43,3 +44,20 @@ Thumbs.db
 build/
 dist/
 *.egg-info/
+
+
+# Docker exports
+*.tar
+*.tar.gz
+*.zip
+
+# Notebooks and documentation
+*.ipynb
+*.docx
+
+# Backup files
+*_backup*.py
+old_*.py
+
+# CI/CD configuration
+.github/
