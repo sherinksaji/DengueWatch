@@ -1,0 +1,36 @@
+planning_area,estate_group,hdb_town,unclear,note
+ANG MO KIO,mature,Ang Mo Kio,no,
+BEDOK,mature,Bedok,no,
+BISHAN,mature,Bishan,no,
+BUKIT BATOK,non-mature,Bukit Batok,no,
+BUKIT MERAH,mature,Bukit Merah,no,
+BUKIT PANJANG,non-mature,Bukit Panjang,no,
+BUKIT TIMAH,mainly private,Bukit Timah,yes,"HDB lists Bukit Timah town as mature, but it is a small HDB estate; the planning area is mostly landed and condo housing"
+CHANGI,mainly private,(none),yes,"No HDB town of its own; few residents apart from Changi Village"
+CHOA CHU KANG,non-mature,Choa Chu Kang,no,
+CLEMENTI,mature,Clementi,no,
+DOWNTOWN CORE,mainly private,Central Area,yes,"Part of HDB's Central Area town (mature), but very few HDB flats; mostly offices and private homes"
+GEYLANG,mature,Geylang,no,
+HOUGANG,non-mature,Hougang,no,
+JURONG EAST,non-mature,Jurong East,no,
+JURONG WEST,non-mature,Jurong West,no,
+KALLANG,mature,Kallang/Whampoa,no,
+MARINE PARADE,mature,Marine Parade,no,
+NEWTON,mainly private,(none),no,No HDB town
+NOVENA,mainly private,Kallang/Whampoa (part),yes,"Whampoa side belongs to HDB's Kallang/Whampoa town (mature), but most of the planning area is private housing"
+ORCHARD,mainly private,(none),no,No HDB town
+OUTRAM,mature,Central Area,yes,"Part of HDB's Central Area town (mature); sizeable HDB estates (Chinatown, Tanjong Pagar)"
+PASIR RIS,mature,Pasir Ris,no,
+PUNGGOL,non-mature,Punggol,no,
+QUEENSTOWN,mature,Queenstown,no,
+RIVER VALLEY,mainly private,(none),no,No HDB town
+ROCHOR,mature,Central Area,yes,"Part of HDB's Central Area town (mature); several HDB estates (e.g. around Rochor and Bugis)"
+SEMBAWANG,non-mature,Sembawang,no,
+SENGKANG,non-mature,Sengkang,no,
+SERANGOON,mature,Serangoon,no,
+SINGAPORE RIVER,mainly private,Central Area,yes,"Part of HDB's Central Area town (mature), but almost no HDB flats"
+TAMPINES,mature,Tampines,no,
+TANGLIN,mainly private,(none),no,No HDB town
+TOA PAYOH,mature,Toa Payoh,no,
+WOODLANDS,non-mature,Woodlands,no,
+YISHUN,non-mature,Yishun,no,
