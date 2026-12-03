@@ -1,0 +1,36 @@
+planning_area,estate_group,note
+ANG MO KIO,Mature,
+BEDOK,Mature,
+BISHAN,Mature,
+BUKIT BATOK,Non-mature,
+BUKIT MERAH,Mature,
+BUKIT PANJANG,Non-mature,
+BUKIT TIMAH,Mainly private,"Decision: retain draft Mainly private. HDB lists Bukit Timah town as mature, but it is a small HDB estate; the planning area is mostly landed and condo housing"
+CHANGI,Mainly private,Decision: retain draft Mainly private. No HDB town of its own; few residents apart from Changi Village
+CHOA CHU KANG,Non-mature,
+CLEMENTI,Mature,
+DOWNTOWN CORE,Mainly private,"Decision: retain draft Mainly private. Part of HDB's Central Area town (mature), but very few HDB flats; mostly offices and private homes"
+GEYLANG,Mature,
+HOUGANG,Non-mature,
+JURONG EAST,Non-mature,
+JURONG WEST,Non-mature,
+KALLANG,Mature,
+MARINE PARADE,Mature,
+NEWTON,Mainly private,Task owner specifies Mainly private. No HDB town
+NOVENA,Mainly private,"Decision: retain draft Mainly private. Whampoa side belongs to HDB's Kallang/Whampoa town (mature), but most of the planning area is private housing"
+ORCHARD,Mainly private,Task owner specifies Mainly private. No HDB town
+OUTRAM,Mature,"Decision: retain draft Mature. Part of HDB's Central Area town (mature); sizeable HDB estates (Chinatown, Tanjong Pagar)"
+PASIR RIS,Mature,
+PUNGGOL,Non-mature,
+QUEENSTOWN,Mature,
+RIVER VALLEY,Mainly private,Task owner specifies Mainly private. No HDB town
+ROCHOR,Mature,Decision: retain draft Mature. Part of HDB's Central Area town (mature); several HDB estates (e.g. around Rochor and Bugis)
+SEMBAWANG,Non-mature,
+SENGKANG,Non-mature,
+SERANGOON,Mature,
+SINGAPORE RIVER,Mainly private,"Decision: retain draft Mainly private. Part of HDB's Central Area town (mature), but almost no HDB flats"
+TAMPINES,Mature,
+TANGLIN,Mainly private,Task owner specifies Mainly private. No HDB town
+TOA PAYOH,Mature,
+WOODLANDS,Non-mature,
+YISHUN,Non-mature,
