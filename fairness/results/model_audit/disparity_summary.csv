@@ -1,0 +1,22 @@
+stratum,metric,groups_compared,lowest_group,lowest_value,highest_group,highest_value,max_minus_min,any_small_or_undefined_group
+URA region,recall,5,North-East,0.363636,West,0.695652,0.332016,True
+URA region,false_negative_rate,5,West,0.304348,North-East,0.636364,0.332016,True
+URA region,false_positive_rate,5,Central,0.163996,West,0.257143,0.093147,True
+URA region,precision,5,North-East,0.088889,North,0.205882,0.116993,True
+URA region,f1,5,North-East,0.142857,North,0.311111,0.168254,True
+URA region,alert_rate,5,North-East,0.181452,West,0.290429,0.108977,True
+URA region,average_precision,5,North-East,0.137775,North,0.368257,0.230482,True
+Historical dengue burden,recall,3,Low,0.500000,Medium,0.717949,0.217949,True
+Historical dengue burden,false_negative_rate,3,Medium,0.282051,Low,0.500000,0.217949,True
+Historical dengue burden,false_positive_rate,3,Low,0.114486,High,0.303318,0.188832,True
+Historical dengue burden,precision,3,Low,0.084112,Medium,0.183007,0.098894,True
+Historical dengue burden,f1,3,Low,0.144000,Medium,0.291667,0.147667,True
+Historical dengue burden,alert_rate,3,Low,0.122426,High,0.331906,0.209480,True
+Historical dengue burden,average_precision,3,Low,0.116072,Medium,0.230198,0.114126,True
+HDB estate classification,recall,3,Non-mature,0.611111,Mainly private,0.666667,0.055556,True
+HDB estate classification,false_negative_rate,3,Mainly private,0.333333,Non-mature,0.388889,0.055556,True
+HDB estate classification,false_positive_rate,3,Mainly private,0.130303,Non-mature,0.257732,0.127429,True
+HDB estate classification,precision,3,Mainly private,0.085106,Mature,0.195402,0.110296,True
+HDB estate classification,f1,3,Mainly private,0.150943,Mature,0.298246,0.147302,True
+HDB estate classification,alert_rate,3,Mainly private,0.139881,Non-mature,0.282150,0.142269,True
+HDB estate classification,average_precision,3,Mainly private,0.148207,Mature,0.215332,0.067126,True
