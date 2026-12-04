@@ -1,0 +1,34 @@
+{
+  "project": "DengueWatch",
+  "test_period": "2020",
+  "test_status": "NOT EVALUATED",
+  "primary_model": "Tuned Random Forest",
+  "reference_model": "Logistic Regression",
+  "model_selection_status": "FROZEN",
+  "primary_metric": "average_precision",
+  "additional_metrics": [
+    "precision",
+    "recall",
+    "f1",
+    "weekly_alert_performance",
+    "paired_bootstrap_pr_auc"
+  ],
+  "weekly_alert_budget": 5,
+  "ranking": [
+    "predicted_probability_descending",
+    "planning_area_ascending"
+  ],
+  "eligibility": "No hotspot in the previous three consecutive observed calendar weeks",
+  "bootstrap": {
+    "resamples": 1000,
+    "unit": "complete_target_week",
+    "paired": true,
+    "confidence_level": 0.95,
+    "method": "percentile",
+    "random_seed": 42
+  },
+  "missing_data_policy": "Missing observations must not be interpreted as zero dengue activity",
+  "baseline_comparison": "Use identical eligible observations where baseline scores are available; report common-subset sizes explicitly",
+  "temporal_availability_limitation": "Source publication timestamps are unavailable; prospective warning lead time is unverified",
+  "test_selection_rule": "No model, hyperparameter, feature, threshold or alert-budget changes based on test results"
+}

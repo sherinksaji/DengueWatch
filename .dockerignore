@@ -1,0 +1,63 @@
+
+# Python virtual environments
+.venv/
+venv/
+env/
+dengue-watch/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Git files
+.git/
+.gitignore
+
+# VS Code and IDE settings
+.vscode/
+.idea/
+
+# Testing cache and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+
+# Docker exports
+*.tar
+*.tar.gz
+*.zip
+
+# Notebooks and documentation
+*.ipynb
+*.docx
+
+# Backup files
+*_backup*.py
+old_*.py
+
+# CI/CD configuration
+.github/

@@ -1,0 +1,4 @@
+period,candidate_rows,weeks,new_hotspots,base_rate,mean_score,model_caught,rule_caught,model_recall,rule_recall
+Training 2014–17,2813,124,115,0.0409,0.0411,75,68,0.652,0.591
+Validation 2018–19,1940,83,102,0.0526,0.036,64,58,0.627,0.569
+Test 2020,197,21,21,0.1066,0.0704,17,14,0.81,0.667

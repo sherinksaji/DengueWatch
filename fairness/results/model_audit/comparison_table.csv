@@ -1,0 +1,13 @@
+dimension,group,area_weeks,planning_areas,new_hotspots,model_caught,model_missed,model_recall,baseline_caught,baseline_missed,baseline_recall,both_missed,model_gap_below_overall_pp,more_than_10pp_below_overall,fewer_than_20_hotspots
+Overall,All candidates,1940,35,102,64,38,0.627451,58,44,0.568627,28,0.000000,False,False
+URA region,Central,1104,17,43,29,14,0.674419,27,16,0.627907,8,-4.696762,False,False
+URA region,East,165,4,14,8,6,0.571429,4,10,0.285714,3,5.602241,False,True
+URA region,North,120,3,11,7,4,0.636364,7,4,0.636364,4,-0.891266,False,True
+URA region,North-East,248,5,11,4,7,0.363636,4,7,0.363636,7,26.381462,True,True
+URA region,West,303,6,23,16,7,0.695652,16,7,0.695652,6,-6.820119,False,False
+Historical dengue burden,Low,874,12,18,9,9,0.500000,10,8,0.555556,6,12.745098,True,True
+Historical dengue burden,Medium,599,11,39,28,11,0.717949,26,13,0.666667,11,-9.049774,False,False
+Historical dengue burden,High,467,12,45,27,18,0.600000,22,23,0.488889,11,2.745098,False,False
+Estate group,Mature,747,15,54,34,20,0.629630,30,24,0.555556,12,-0.217865,False,False
+Estate group,Non-mature,521,11,36,22,14,0.611111,22,14,0.611111,13,1.633987,False,False
+Estate group,Mainly private,672,9,12,8,4,0.666667,6,6,0.500000,3,-3.921569,False,True

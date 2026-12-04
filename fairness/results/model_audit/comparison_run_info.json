@@ -1,0 +1,8 @@
+{
+  "candidate_rows": 1940,
+  "target_weeks": 83,
+  "model_alerts": 415,
+  "baseline_alerts": 415,
+  "weeks_with_cutoff_ties": 72,
+  "weeks_with_zero_cutoff": 70
+}

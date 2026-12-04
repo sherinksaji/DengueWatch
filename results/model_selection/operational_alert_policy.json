@@ -1,0 +1,17 @@
+{
+  "model": "Tuned Random Forest",
+  "weekly_alert_budget": 5,
+  "ranking_method": "Predicted hotspot probability, descending",
+  "eligibility_rule": "No hotspot in the previous three weeks, with all three weeks observed",
+  "decision_rule": "Select up to 5 highest-ranked eligible areas",
+  "fixed_probability_threshold": null,
+  "tie_breaking": "Planning area name, ascending, for reproducibility",
+  "validation_weeks": 83,
+  "validation_alerts": 415,
+  "validation_true_positives": 64,
+  "validation_actual_new_hotspots": 102,
+  "validation_precision": 0.15421686746987953,
+  "validation_recall": 0.6274509803921569,
+  "status": "FROZEN",
+  "independent_test_status": "NOT EVALUATED"
+}

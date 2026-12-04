@@ -1,0 +1,28 @@
+{
+  "status": "FROZEN",
+  "purpose": "2020 independent-test data construction",
+  "historical_source": "area_week_sgcharts.csv",
+  "independent_source": "area_week_2020.csv",
+  "independent_source_start": "2020-02-17",
+  "independent_source_end": "2020-07-06",
+  "precedence": {
+    "before_independent_start": "Use historical source for lag history",
+    "within_independent_coverage": "Use independent source",
+    "overlapping_records": "Independent source takes precedence",
+    "outside_independent_coverage": "Do not extend test evaluation automatically"
+  },
+  "source_concordance": {
+    "overlapping_records": 595,
+    "locality_count_mismatches": 3,
+    "hotspot_label_mismatches": 0,
+    "affected_area": "KALLANG",
+    "affected_weeks": [
+      "2020-03-16",
+      "2020-03-23",
+      "2020-03-30"
+    ]
+  },
+  "target_label_boundary": "Do not infer the target for the final observation week from another source without an explicitly documented rule",
+  "missing_data_rule": "Missing calendar weeks remain missing, never zero-filled",
+  "model_selection_rule": "Do not modify the frozen model or evaluation policy based on test-period outcomes"
+}

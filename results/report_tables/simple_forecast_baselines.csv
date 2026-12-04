@@ -1,0 +1,6 @@
+Model,Observations,Positive labels,PR-AUC,Evaluation subset
+Same as last week,1940,102,0.05257731958762887,Full validation
+Same week last year,1881,100,0.06296340101189302,Complete last-year subset
+Any case last week,1940,102,0.1352160335127461,Full validation
+Tuned Random Forest (matched subset),1881,100,0.1917877974130297,Complete last-year subset
+Tuned Random Forest (full validation),1940,102,0.19041859202083683,Full validation

@@ -1,16 +1,35 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
+
+# Virtual environments
 .venv/
+venv/
+env/
+dengue-watch/
+
+# Secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
 
 # Data
 data/raw/*
 data/processed/*
 
+# Required API inference data
+!data/raw/planning_areas.geojson
+
 # Large model artifacts
 *.pkl
 *.npz
+
+# Required API inference artifacts
+!artifacts/tuned_random_forest.pkl
+!artifacts/preprocessing.npz
 
 # Notebook checkpoints
 .ipynb_checkpoints/
@@ -25,3 +44,23 @@ modelling/data/processed/*
 .coverage
 .coverage.*
 htmlcov/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Docker image exports
+*.tar
+*.tar.gz
+*.zip
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

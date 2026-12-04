@@ -1,0 +1,21 @@
+period,feature,psi,ks,train_mean,period_mean,status
+Validation 2018–19,n_localities,0.01,0.032,0.237,0.187,stable
+Validation 2018–19,cases_lag1,0.014,0.037,0.217,0.16,stable
+Validation 2018–19,cases_lag2,0.02,0.044,0.216,0.145,stable
+Validation 2018–19,cases_lag3,0.012,0.049,0.451,0.323,stable
+Validation 2018–19,cases_lag4,0.01,0.052,0.568,0.438,stable
+Validation 2018–19,hot_lag3,0.001,0.008,0.048,0.041,stable
+Validation 2018–19,hot_lag4,0.0,0.004,0.065,0.061,stable
+Validation 2018–19,nearest_hot_km,0.015,0.023,3.356,3.501,stable
+Validation 2018–19,hot_neighbours,0.02,0.007,0.534,0.51,stable
+Validation 2018–19,model score (prob),0.033,0.082,0.041,0.036,stable
+Test 2020,n_localities,0.155,0.161,0.237,0.503,watch
+Test 2020,cases_lag1,0.117,0.132,0.217,0.416,watch
+Test 2020,cases_lag2,0.095,0.117,0.216,0.391,stable
+Test 2020,cases_lag3,0.047,0.14,0.451,0.777,stable
+Test 2020,cases_lag4,0.043,0.141,0.568,1.0,stable
+Test 2020,hot_lag3,0.024,0.038,0.048,0.086,stable
+Test 2020,hot_lag4,0.028,0.047,0.065,0.112,stable
+Test 2020,nearest_hot_km,3.327,0.514,3.356,0.191,drifted
+Test 2020,hot_neighbours,1.069,0.433,0.534,1.599,drifted
+Test 2020,model score (prob),2.057,0.369,0.041,0.07,drifted
