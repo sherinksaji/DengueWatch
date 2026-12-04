@@ -34,6 +34,17 @@ data/processed/*
 # Notebook checkpoints
 .ipynb_checkpoints/
 
+
+# Modelling data
+modelling/data/raw/*
+modelling/data/processed/*
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
 # IDE settings
 .vscode/
 .idea/
