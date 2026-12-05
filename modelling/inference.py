@@ -11,12 +11,20 @@ import pickle
 import numpy as np
 import pandas as pd
 
-from geo_pipeline import load_planning_areas, residential_only
-from distance_features import build_distance_table, add_distance_features
+from data_engineering.geo_pipeline import load_planning_areas, residential_only
+from data_engineering.distance_features import (
+    build_distance_table,
+    add_distance_features,
+)
+
+import sys
+from modelling import models
+
+sys.modules["models"] = models
 
 PROJECT_DIR = Path(__file__).resolve().parent
-ARTIFACT_DIR = PROJECT_DIR / "artifacts"
-DEFAULT_BOUNDARIES = PROJECT_DIR / "data" / "raw" / "planning_areas.geojson"
+ARTIFACT_DIR = PROJECT_DIR / ".." / "artifacts"
+DEFAULT_BOUNDARIES = PROJECT_DIR / ".." / "data" / "raw" / "planning_areas.geojson"
 
 # Frozen feature order from the selected Random Forest notebook.
 MODEL_FEATURES = [

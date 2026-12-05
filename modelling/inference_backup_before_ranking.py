@@ -7,16 +7,14 @@ import pickle
 import numpy as np
 import pandas as pd
 
-
-ARTIFACT_DIR = Path(__file__).resolve().parent / "artifacts"
+ARTIFACT_DIR = Path(__file__).resolve().parent.parent / "artifacts"
 
 
 def load_artifacts(artifact_dir=ARTIFACT_DIR):
     """Load the frozen model and preprocessing parameters."""
     artifact_dir = Path(artifact_dir)
 
-    with open(artifact_dir / "model_metadata.json",
-              "r", encoding="utf-8") as f:
+    with open(artifact_dir / "model_metadata.json", "r", encoding="utf-8") as f:
         metadata = json.load(f)
 
     with np.load(artifact_dir / "preprocessing.npz") as data:
@@ -54,9 +52,7 @@ def predict(df, artifact_dir=ARTIFACT_DIR):
     X = df[features].to_numpy(dtype=float)
 
     if not np.isfinite(X).all():
-        raise ValueError(
-            "Input features contain missing or infinite values"
-        )
+        raise ValueError("Input features contain missing or infinite values")
 
     if len(features) != len(mean) or len(mean) != len(std):
         raise ValueError("Preprocessing dimensions do not match")
@@ -69,9 +65,7 @@ def predict(df, artifact_dir=ARTIFACT_DIR):
 
     X_scaled = (X - mean) / std
 
-    probabilities = np.asarray(
-        model.predict_proba(X_scaled)
-    ).reshape(-1)
+    probabilities = np.asarray(model.predict_proba(X_scaled)).reshape(-1)
 
     if len(probabilities) != len(df):
         raise ValueError("Prediction count does not match input rows")

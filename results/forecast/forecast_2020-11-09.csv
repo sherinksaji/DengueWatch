@@ -1,0 +1,36 @@
+rank,planning_area,prob,flag,case_locations_this_week,hotspot_this_week,would_be_new_hotspot,nearest_hot_km,hot_neighbours,target_week,status
+1.0,ANG MO KIO,1.0,True,13.0,1.0,False,,,2020-11-09,scored
+2.0,BEDOK,1.0,True,83.0,1.0,False,,,2020-11-09,scored
+3.0,BISHAN,1.0,True,7.0,1.0,False,,,2020-11-09,scored
+4.0,BUKIT MERAH,1.0,True,17.0,1.0,False,,,2020-11-09,scored
+5.0,BUKIT PANJANG,1.0,True,15.0,1.0,False,,,2020-11-09,scored
+6.0,BUKIT TIMAH,1.0,True,16.0,1.0,False,,,2020-11-09,scored
+7.0,GEYLANG,1.0,True,13.0,1.0,False,,,2020-11-09,scored
+8.0,HOUGANG,1.0,True,30.0,1.0,False,,,2020-11-09,scored
+9.0,JURONG EAST,1.0,True,3.0,1.0,False,,,2020-11-09,scored
+10.0,JURONG WEST,1.0,True,37.0,1.0,False,,,2020-11-09,scored
+11.0,KALLANG,1.0,True,52.0,1.0,False,,,2020-11-09,scored
+12.0,MARINE PARADE,1.0,True,4.0,1.0,False,,,2020-11-09,scored
+13.0,NOVENA,1.0,True,23.0,1.0,False,,,2020-11-09,scored
+14.0,OUTRAM,1.0,True,12.0,1.0,False,,,2020-11-09,scored
+15.0,PASIR RIS,1.0,True,75.0,1.0,False,,,2020-11-09,scored
+16.0,PUNGGOL,1.0,True,4.0,1.0,False,,,2020-11-09,scored
+17.0,QUEENSTOWN,1.0,True,6.0,1.0,False,,,2020-11-09,scored
+18.0,ROCHOR,1.0,True,9.0,1.0,False,,,2020-11-09,scored
+19.0,SEMBAWANG,1.0,True,18.0,1.0,False,,,2020-11-09,scored
+20.0,SENGKANG,1.0,True,45.0,1.0,False,,,2020-11-09,scored
+21.0,SERANGOON,1.0,True,14.0,1.0,False,,,2020-11-09,scored
+22.0,TAMPINES,1.0,True,68.0,1.0,False,,,2020-11-09,scored
+23.0,TOA PAYOH,1.0,True,10.0,1.0,False,,,2020-11-09,scored
+24.0,WOODLANDS,1.0,True,38.0,1.0,False,,,2020-11-09,scored
+25.0,BUKIT BATOK,0.0,False,2.0,0.0,False,,,2020-11-09,scored
+26.0,CHANGI,0.0,False,0.0,0.0,False,,,2020-11-09,scored
+27.0,CHOA CHU KANG,0.0,False,0.0,0.0,False,,,2020-11-09,scored
+28.0,CLEMENTI,0.0,False,2.0,0.0,False,,,2020-11-09,scored
+29.0,DOWNTOWN CORE,0.0,False,0.0,0.0,False,,,2020-11-09,scored
+30.0,NEWTON,0.0,False,0.0,0.0,False,,,2020-11-09,scored
+31.0,ORCHARD,0.0,False,0.0,0.0,False,,,2020-11-09,scored
+32.0,RIVER VALLEY,0.0,False,0.0,0.0,False,,,2020-11-09,scored
+33.0,SINGAPORE RIVER,0.0,False,1.0,0.0,False,,,2020-11-09,scored
+34.0,TANGLIN,0.0,False,0.0,0.0,False,,,2020-11-09,scored
+35.0,YISHUN,0.0,False,0.0,0.0,False,,,2020-11-09,scored

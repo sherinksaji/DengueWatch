@@ -29,7 +29,7 @@ import serve_batch as sb
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results" / "drift"
-TABLES = [ROOT / "area_week_sgcharts.csv", ROOT / "area_week_2020.csv"]
+TABLES = [ROOT / "data" / "area_week_sgcharts.csv", ROOT / "data" / "area_week_2020.csv"]
 AREAS = ROOT / "data" / "raw" / "planning_areas.geojson"
 ARTIFACTS = ROOT / "artifacts"
 FEATS = fx.FROZEN_FEATURES

@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 
-from inference import (
+from modelling.inference import (
     prepare_features,
     predict,
     rank_weekly_alerts,
@@ -19,7 +19,7 @@ app = FastAPI(
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 
 # Change this to your actual area-week CSV path.
-DATA_PATH = PROJECT_DIR / "area_week_2020.csv"
+DATA_PATH = PROJECT_DIR / "data" / "area_week_2020.csv"
 
 
 @app.get("/health")

@@ -11,7 +11,7 @@ Scored two ways:
   - New hotspots only: areas with no hotspot in the previous 3 weeks
     ("Same as last week" always says "no" here, so it cannot catch them)
 
-Usage (notebook):  %run simple_forecasts.py --table area_week_sgcharts.csv
+Usage (notebook):  %run simple_forecasts.py --table data/area_week_sgcharts.csv
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from metrics import average_precision, precision_recall_f1
+from modelling.metrics import average_precision, precision_recall_f1
 
 FORECASTS = {
     # name: (yes/no prediction column, ranking score column)
@@ -91,7 +91,7 @@ def score(t: pd.DataFrame, years: list[int]) -> pd.DataFrame:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--table", default="area_week_sgcharts.csv")
+    ap.add_argument("--table", default="data/area_week_sgcharts.csv")
     ap.add_argument("--threshold", type=int, default=3)
     ap.add_argument("--years", type=int, nargs="+", default=[2018, 2019])
     ap.add_argument("--out", default="results/simple_forecasts.csv")

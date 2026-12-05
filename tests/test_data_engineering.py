@@ -5,28 +5,29 @@ file fails CI here, with a clear message, instead of silently shifting results.
 
 Run:  python -m pytest -q tests/test_data.py
 """
+
 import json
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
-import simple_forecasts as sf
+from data_engineering import simple_forecasts as sf
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 
 # The two area-week tables (same columns; the 2020 file refreshes part of 2020).
 AREA_WEEK_TABLES = {
-    "sgcharts": ROOT / "area_week_sgcharts.csv",
-    "2020": ROOT / "area_week_2020.csv",
+    "sgcharts": ROOT / "data" / "area_week_sgcharts.csv",
+    "2020": ROOT / "data" / "area_week_2020.csv",
 }
 REQUIRED_COLUMNS = ["planning_area", "week_start", "n_localities", "hotspot"]
 
-N_AREAS = 35                 # residential planning areas in the study
-HOTSPOT_THRESHOLD = 3        # hotspot = 3+ case localities
-MAX_LOCALITIES = 1000        # sanity cap; the real maximum is 329
-MAX_GAP_WEEKS = 12           # longest run of missing weekly snapshots (actual: 11)
+N_AREAS = 35  # residential planning areas in the study
+HOTSPOT_THRESHOLD = 3  # hotspot = 3+ case localities
+MAX_LOCALITIES = 1000  # sanity cap; the real maximum is 329
+MAX_GAP_WEEKS = 12  # longest run of missing weekly snapshots (actual: 11)
 REGIONS = {"Central", "East", "North", "North-East", "West"}
 ESTATE_GROUPS = {"mature", "non-mature", "mainly private"}
 
@@ -61,15 +62,22 @@ def estates():
 def geo_areas():
     with open(DATA / "raw" / "planning_areas.geojson") as f:
         g = json.load(f)
-    return {ft["properties"]["PLN_AREA_N"]: ft["properties"]["REGION_N"] for ft in g["features"]}
+    return {
+        ft["properties"]["PLN_AREA_N"]: ft["properties"]["REGION_N"]
+        for ft in g["features"]
+    }
 
 
 # area-week tables: both files
 def test_schema(table):
     missing = set(REQUIRED_COLUMNS) - set(table.columns)
     assert not missing, f"missing columns: {missing}"
-    assert pd.api.types.is_integer_dtype(table["n_localities"]), "n_localities must be integers"
-    assert pd.api.types.is_integer_dtype(table["hotspot"]), "hotspot must be 0/1 integers"
+    assert pd.api.types.is_integer_dtype(
+        table["n_localities"]
+    ), "n_localities must be integers"
+    assert pd.api.types.is_integer_dtype(
+        table["hotspot"]
+    ), "hotspot must be 0/1 integers"
 
 
 def test_no_missing_values(table):
@@ -79,7 +87,9 @@ def test_no_missing_values(table):
 
 def test_planning_area_names_are_clean(table):
     names = table["planning_area"]
-    assert (names == names.str.strip().str.upper()).all(), "names must be upper case with no extra spaces"
+    assert (
+        names == names.str.strip().str.upper()
+    ).all(), "names must be upper case with no extra spaces"
 
 
 def test_exactly_35_areas(table):
@@ -118,7 +128,9 @@ def test_hotspot_matches_threshold(table):
 # main table: coverage
 def test_date_range(main_table):
     weeks = pd.to_datetime(main_table["week_start"])
-    assert weeks.min() <= pd.Timestamp("2014-01-06"), "training years must start by early 2014"
+    assert weeks.min() <= pd.Timestamp(
+        "2014-01-06"
+    ), "training years must start by early 2014"
     assert weeks.max() >= pd.Timestamp("2020-07-06"), "2020 test weeks are missing"
 
 
@@ -166,7 +178,9 @@ def test_2020_tables_agree_where_they_overlap():
 # lookup tables
 def test_regions_lookup(main_table, regions):
     assert regions["planning_area"].is_unique
-    assert set(regions["region"]) <= REGIONS, f"unknown regions: {set(regions['region']) - REGIONS}"
+    assert (
+        set(regions["region"]) <= REGIONS
+    ), f"unknown regions: {set(regions['region']) - REGIONS}"
     assert set(regions["planning_area"]) == set(main_table["planning_area"])
 
 
@@ -186,4 +200,3 @@ def test_regions_match_ura_boundaries(regions, geo_areas):
     ura = regions["planning_area"].map(geo_areas).str.replace(" REGION", "").str.title()
     wrong = regions[ura != regions["region"]]
     assert wrong.empty, f"region differs from URA:\n{wrong}"
-

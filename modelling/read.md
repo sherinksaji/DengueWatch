@@ -37,8 +37,8 @@ The notebook requires the following supporting modules and datasets:
 - simple_forecasts.py
 - distance_features.py
 - metrics.py
-- area_week_sgcharts.csv
-- area_week_2020.csv
+- data/area_week_sgcharts.csv
+- data/area_week_2020.csv
 
 The notebook also uses planning-area boundaries and saved model artefacts.
 

@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   test:
-    name: Run API Tests
+    name: Run Test Suite
     runs-on: ubuntu-latest
 
     steps:
@@ -35,9 +35,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Run automated API tests
+      - name: Run full test suite
         run: |
-          python -m pytest tests/test_api.py -v
+          python -m pytest tests -v
 
   docker:
     name: Docker Build and Integration Tests
