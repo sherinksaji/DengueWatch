@@ -39,6 +39,7 @@ raw listings ──► data\_engineering/ ──► data/area\_week\_\*.csv ─�
 4. **Serving** (`api/`): a FastAPI service that returns the week's top-5 alerts, packaged with Docker.
 5. **Evaluation and monitoring** (`evaluation/`, `drift\_analysis.py`): reproduces the frozen model's validation results and measures drift against 2014–17.
 6. **Fairness** (`fairness/`): bias audit of recall by URA region, past dengue burden and HDB estate type.
+7. **Frontend** See frontend read me:  https://github.com/sherinksaji/DengueWatch/tree/main/front-end 
 
 ## Quick start
 
