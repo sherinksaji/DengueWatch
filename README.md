@@ -2,7 +2,7 @@
 
 **SUTD 61.501 Production-Ready Machine Learning · AI for Social Good · December 2026**
 
-**Group 5 Team Members: Jenny Lam · Ronald Lee · Sherin Saji · Prem Chandran · Tan Seow Ching**
+**Group 9 Team Members: Jenny Lam · Ronald Lee · Sherin Saji · Prem Chandran · Tan Seow Ching**
 
 Each week, DengueWatch ranks Singapore's 35 residential planning areas by their risk of becoming a **new** dengue hotspot next week (3 or more case locations, after three quiet weeks), so that a fixed budget of **5 inspection alerts a week** goes where it is most likely to matter.
 
