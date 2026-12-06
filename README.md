@@ -29,7 +29,7 @@ raw listings ──► data\_engineering/ ──► data/area\_week\_\*.csv ─�
                                                                                      │
                                                                            frozen model in artifacts/
                                                                                      │
-                                         api/ (FastAPI)  ◄───────────────────────────┼──► evaluation/ (validation, drift, monitoring)
+                        frontend/ (Streamlit) ◄─────api/ (FastAPI)  ◄────────────────┼──► evaluation/ (validation, drift, monitoring)
                                                                                      └──► fairness/ (bias audit)
 ```
 
