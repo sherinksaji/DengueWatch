@@ -1,7 +1,8 @@
 # DengueWatch: forecasting new dengue hotspots in Singapore
 
 **SUTD 61.501 Production-Ready Machine Learning · AI for Social Good · December 2026**
-Group 5 · Team: Jenny Lam · Ronald Lee · Sherin Saji · Prem Chandran · Tan Seow Ching
+
+**Group 5 Team Members: Jenny Lam · Ronald Lee · Sherin Saji · Prem Chandran · Tan Seow Ching**
 
 Each week, DengueWatch ranks Singapore's 35 residential planning areas by their risk of becoming a **new** dengue hotspot next week (3 or more case locations, after three quiet weeks), so that a fixed budget of **5 inspection alerts a week** goes where it is most likely to matter.
 
@@ -125,7 +126,7 @@ GitHub Actions (`.github/workflows/`) runs on every push and pull request:
 ├── api/                 FastAPI service
 ├── artifacts/           frozen random forest, preprocessing statistics, metadata
 ├── data/                area-week tables, planning-area boundaries, region and estate lookups (see data/README.md)
-├── data\_engineering/    data pipeline and features (Jenny Lam)
+├── data\_engineering/    data pipeline and features 
 │   ├── data/            raw source files: SGCharts listings, Huang et al.'s 2020 file, feature\_config.json
 │   ├── 01\_data\_engineering\_pipeline.ipynb   step-by-step walkthrough with results
 │   ├── geo\_pipeline.py        case locations → planning areas → area-week table, maps
@@ -134,8 +135,8 @@ GitHub Actions (`.github/workflows/`) runs on every push and pull request:
 │   ├── features.py            the 11 model features, one copy for training and serving
 │   └── report\_figures.py      figures for the report
 ├── evaluation/          frozen-model validation (evaluation.py) and evaluation scripts
-├── fairness/            bias audit (Tan Seow Ching), with its own data copies and notebook
-├── modelling/           from-scratch models, tuning, validation, 2020 test (Ronald Lee)
+├── fairness/            bias audit, with its own data copies and notebook
+├── modelling/           from-scratch models, tuning, validation, 2020 test 
 ├── results/             tables and figures produced by the code
 ├── tests/               pytest suite run by CI (see Tests)
 ├── drift\_analysis.py    input, score and label drift against 2014–17
@@ -157,7 +158,7 @@ Details, columns, rules applied and rebuild steps: [`data/README.md`](data/READM
 
 |Member|Role|
 |-|-|
-|Jenny Lam|Project proposal; data engineering and geospatial pipeline; hotspot labels, targets and simple baselines (`simple\_forecasts.py`); features; evaluation, drift analysis and estate grouping for the bias audit; report integration|
+|Jenny Lam|Project proposal; data engineering and geospatial pipeline; hotspot labels, targets and simple baselines (`simple\_forecasts.py`); features; evaluation, drift analysis and input data for the bias audit; report integration|
 |Ronald Lee|Modelling: from-scratch models, tuning, validation, frozen model, 2020 test|
 |Sherin Saji|API, Docker, CI/CD, AWS deployment; repository structure and code checking|
 |Prem Chandran|Streamlit dashboard and presentation slides|
