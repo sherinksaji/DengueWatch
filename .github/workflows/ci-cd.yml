@@ -1,4 +1,3 @@
-
 name: DengueWatch CI/CD
 
 on:
@@ -50,26 +49,28 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t denguewatch-api:ci .
+          docker build -t denguewatch:ci .
 
       - name: Start Docker container
         run: |
           docker run -d \
-            --name denguewatch-api \
-            -p 8000:8000 \
-            denguewatch-api:ci
+          --name denguewatch \
+          -p 8000:8000 \
+          -p 8501:8501 \
+          denguewatch:ci
 
-      - name: Wait for API startup
+      - name: Wait for application startup
         run: |
-          for i in {1..30}; do
-            if curl -fsS http://localhost:8000/health; then
-              echo "API is ready"
+          for i in {1..60}; do
+            if curl -fsS http://localhost:8000/health &&
+              curl -fsS http://localhost:8501/_stcore/health; then
+              echo "Backend and frontend are ready"
               exit 0
             fi
             sleep 2
           done
 
-          echo "API failed to start"
+          echo "Application failed to start"
           exit 1
 
       - name: Test health endpoint
@@ -82,14 +83,23 @@ jobs:
           curl --fail --show-error \
             "http://localhost:8000/predict?target_week=2020-03-23"
 
+      - name: Test Streamlit health
+        run: |
+          curl --fail --show-error \
+            http://localhost:8501/_stcore/health
+
+      - name: Test Streamlit dashboard
+        run: |
+          curl --fail --show-error \
+            http://localhost:8501/
+
       - name: Display container logs
         if: always()
-        run: docker logs denguewatch-api || true
+        run: docker logs denguewatch || true
 
       - name: Stop and remove container
         if: always()
-        run: docker rm -f denguewatch-api || true
-
+        run: docker rm -f denguewatch || true
 
   deploy:
     name: Deploy to AWS Elastic Beanstalk
@@ -153,7 +163,6 @@ jobs:
       - name: Verify AWS identity
         run: aws sts get-caller-identity
 
-    
       - name: Package application
         run: |
           git archive --format=zip \
@@ -201,13 +210,13 @@ jobs:
 
           echo "APP_URL=http://${DOMAIN}" >> "$GITHUB_ENV"
 
-      - name: Verify live API health
+      - name: Verify live Streamlit health
         run: |
           curl --fail-with-body --show-error \
             --retry 10 --retry-delay 5 --retry-all-errors \
-            "$APP_URL/health"
+            "$APP_URL/_stcore/health"
 
-      - name: Verify live model prediction
+      - name: Verify live dashboard
         run: |
           curl --fail-with-body --show-error \
-            "$APP_URL/predict?target_week=2020-03-23"
+            "$APP_URL/"
