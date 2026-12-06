@@ -23,7 +23,6 @@ From the repository root, with the packages in `requirements.txt` installed:
 1. Start the API (either way):
    ```bash
    python -m uvicorn api.main:app --port 8000
-   # or: docker build -t denguewatch-api . && docker run --rm -p 8000:8000 denguewatch-api
    ```
 2. In a second terminal, start the dashboard:
    ```bash
