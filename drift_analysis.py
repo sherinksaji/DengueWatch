@@ -22,10 +22,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import features as fx
-import geo_pipeline as gp
-import inference
-import serve_batch as sb
+import data_engineering.features as fx
+import data_engineering.geo_pipeline as gp
+import modelling.inference as inference
+import evaluation.serve_batch as sb
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results" / "drift"
