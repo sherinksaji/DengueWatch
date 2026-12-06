@@ -1,6 +1,8 @@
 # Data
 
-Everything needed to reproduce the results is in this repository. Only the raw source files, which are needed just to rebuild the two area-week tables, are kept on Google Drive.
+Everything needed to reproduce the results is in this repository, including the raw source files used to rebuild the two area-week tables (in `data_engineering/data/`).
+
+The notebook `data_engineering/01_data_engineering_pipeline.ipynb` walks through how these files are built, step by step, with the results shown.
 
 ## Files
 
@@ -12,7 +14,7 @@ Everything needed to reproduce the results is in this repository. Only the raw s
 | `regions.csv` | Planning area → URA region | 35 | URA Master Plan 2019 regions; every row is checked against the boundary file by `tests/test_data.py` | Jenny Lam (AI-assisted) |
 | `estate_groups.csv` | Planning area → mature / non-mature / mainly private estate, for the bias audit | 35 | HDB town classification in force 2014–2019 | Jenny Lam (AI-assisted); reviewed by Tan Seow Ching, who kept the draft decision on all 7 unclear areas |
 
-The two area-week tables sit at the repository root because every script, the API and the tests read them from there.
+All the data files sit in this `data/` folder; the code that builds and reads them is in `data_engineering/`.
 
 ## Columns
 
@@ -37,24 +39,20 @@ The 7 judgement calls are Bukit Timah, Changi, Downtown Core, Novena and Singapo
 - **Missing weeks stay missing.** The source has no snapshot for 75 calendar weeks; these are kept as missing, never filled with zero.
 - **Where the two tables overlap** (595 area-weeks in 2020), `area_week_2020.csv` is used. They differ by 1 location in 3 rows (Kallang, 16–30 March 2020), and no hotspot label changes.
 
-## Raw listings (not in the repository)
+## Raw source files
 
-The raw SGCharts locality listings and Huang et al.'s 2020 source file are on Google Drive: [https://drive.google.com/drive/folders/1C2NupxqVrM5hym3vMOX0yKbHNUQWl3Pl?usp=sharing](https://drive.google.com/drive/folders/1C2NupxqVrM5hym3vMOX0yKbHNUQWl3Pl?usp=sharing). As the project brief asks, the raw data is not in the repository; only the aggregated counts above are. The raw listings also contain street addresses.
+The raw files are in `data_engineering/data/`, next to the code that reads them. A copy is also on Google Drive: [https://drive.google.com/drive/folders/1C2NupxqVrM5hym3vMOX0yKbHNUQWl3Pl?usp=sharing](https://drive.google.com/drive/folders/1C2NupxqVrM5hym3vMOX0yKbHNUQWl3Pl?usp=sharing).
 
-To rebuild `area_week_sgcharts.csv`, download `sgcharts_weekly.csv` into `data/raw/localities/` (this folder is in `.gitignore`) and run, from the repository root:
+| File | What it is |
+|---|---|
+| `sgcharts_weekly.csv` | The SGCharts archive ([outbreak.sgcharts.com](https://outbreak.sgcharts.com/)) of NEA's weekly dengue-cluster listings: one row per listed case location (street or block, with coordinates) per week. The source of `area_week_sgcharts.csv` |
+| `dengue_outbreak_Singapore_2020.csv` | Huang et al.'s point-level 2020 case file, as published in their [GitHub repository](https://github.com/lphuang2022/dengue-hotspot-forecasting-and-spreading-network-recognition) |
+| `huang2020_for_pipeline.csv` | The same 2020 file converted to the column format `geo_pipeline.py` reads. The source of `area_week_2020.csv` |
+| `feature_config.json` | The feature settings shared by training, serving and the tests (not raw data) |
+
+The listings name streets and blocks where cases were reported. These are public NEA cluster listings, not personal data, but only the aggregated area-week counts are used anywhere downstream.
+
+To rebuild the two area-week tables, run from the repository root:
 
 ```bash
-python geo_pipeline.py --localities data/raw/localities/sgcharts_weekly.csv --out results/maps
-# writes results/maps/area_week.csv; copy it to data/area_week_sgcharts.csv
-```
-
-## Copies elsewhere in the repository
-
-`fairness/data/` holds copies of `area_week_sgcharts.csv`, `regions.csv`, `estate_groups.csv` and `results/predictions_val.csv`, so that Tan Seow Ching's bias audit runs on its own. The files in this folder are the masters.
-
-## Sources
-
-- NEA dengue-cluster listings, as archived by SGCharts.
-- Urban Redevelopment Authority, Master Plan 2019 planning-area boundaries and regions, via data.gov.sg.
-- Housing & Development Board, HDB town classification (mature and non-mature estates).
-- Huang et al. (2026), dengue hotspot forecasting and spreading network recognition, WWW '26; data from the authors' GitHub repository.
+#
