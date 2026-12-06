@@ -87,11 +87,15 @@ Without Docker: `python -m uvicorn api.main:app --port 8000`.
 
 **Dashboard** (Prem Chandran):
 
-> \_\[Placeholder: how to start the dashboard, e.g. the install and run commands, and the URL to open.]\_
->
-> \_\[Placeholder: what each tab shows: weekly alerts and map, model performance, bias audit, drift and monitoring.]\_
->
-> \_\[Placeholder: link to the deployed dashboard or demo video, if any.]\_
+1. Start the API:
+   ```bash
+   python -m uvicorn api.main:app --port 8000
+   ```
+2. In a second terminal, start the dashboard:
+   ```bash
+   streamlit run front-end/app.py
+   ```
+3. Open http://localhost:8501 and pick a Monday between 23 Mar and 13 Jul 2020.
 
 ## Tests
 
