@@ -13,3 +13,5 @@ folium
 scikit-learn
 pytest
 httpx2
+streamlit
+altair
