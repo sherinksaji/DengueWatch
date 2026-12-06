@@ -79,7 +79,6 @@ Without Docker: `python -m uvicorn api.main:app --port 8000`.
 |Endpoint|Returns|
 |-|-|
 |`/health`|Service status|
-|`/model`|Model details and the weeks it can serve|
 |`/predict?target\_week=YYYY-MM-DD`|For that week (a Monday): a risk score for every new-hotspot candidate, the top-5 alerts (highest score first, ties alphabetical), and the reason each other area was not scored|
 |`/docs`|Interactive API documentation|
 
