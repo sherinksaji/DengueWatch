@@ -97,6 +97,11 @@ Without Docker: `python -m uvicorn api.main:app --port 8000`.
    ```
 3. Open http://localhost:8501 and pick a Monday between 23 Mar and 13 Jul 2020.
 
+**Deployed website** 
+1. Visit the link below to the AWS Elastic Beanstalk deployed website
+   ```bash
+   http://denguewatch-dev.eba-bga2gtar.ap-southeast-1.elasticbeanstalk.com/ 
+   ```
 ## Tests
 
 `python -m pytest -q tests` runs the test suite in `tests/`; CI runs it on every push and pull request.
