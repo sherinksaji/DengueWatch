@@ -117,3 +117,4 @@ The unit tests and gitignore rules were successfully verified using the reorgani
 - Full notebook execution requires the supporting files from other project components.
 - GitHub Actions integration remains subject to team verification.
 - Pylint reports convention, warning and refactoring messages, although no errors or fatal errors were reported in the previous analysis.
+- The modelling notebook (02_modelling_updated.ipynb) was developed in Google Colab and contains file paths referencing the author's Google Drive, which may require adjustment when executed in a different environment. To facilitate reproducibility and independent testing, users can access the supporting datasets and files via the Google Drive folder and update the file paths accordingly. The URL is: https://drive.google.com/drive/folders/1sxq0tMLl-qkQabVwuWijMLiZcnapZNti?usp=drive_link
