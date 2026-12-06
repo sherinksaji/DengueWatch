@@ -55,4 +55,24 @@ The listings name streets and blocks where cases were reported. These are public
 To rebuild the two area-week tables, run from the repository root:
 
 ```bash
-#
+# area_week_sgcharts.csv, from the SGCharts listings
+python data_engineering/geo_pipeline.py --localities data_engineering/data/sgcharts_weekly.csv --out results/maps
+# writes results/maps/area_week.csv; copy it to data/area_week_sgcharts.csv
+
+# area_week_2020.csv, from Huang et al.'s 2020 file (columns already renamed to the SGCharts layout)
+python data_engineering/geo_pipeline.py --localities data_engineering/data/huang2020_for_pipeline.csv --out results/maps_2020
+# writes results/maps_2020/area_week.csv; copy it to data/area_week_2020.csv
+```
+
+Rebuilding `area_week_2020.csv` this way reproduces the saved table exactly (735 rows, no differences); 56 case locations fall outside the residential planning areas and are dropped.
+
+## Copies elsewhere in the repository
+
+`fairness/data/` holds copies of `area_week_sgcharts.csv`, `regions.csv`, `estate_groups.csv` and `results/predictions_val.csv`, so that Tan Seow Ching's bias audit runs on its own. It also holds `area_groups.csv`, the file the audit reads its groups from: `regions.csv` and `estate_groups.csv` combined into one table (`planning_area`, `ura_region`, `hdb_estate_type`), with the same values for all 35 areas. The files in this folder are the masters; if one changes, update the copies in `fairness/data/` too.
+
+## Sources
+
+- NEA dengue-cluster listings, as archived by SGCharts: [https://outbreak.sgcharts.com/](https://outbreak.sgcharts.com/).
+- Urban Redevelopment Authority, Master Plan 2019 planning-area boundaries and regions, via data.gov.sg.
+- Housing & Development Board, HDB town classification (mature and non-mature estates).
+- Huang et al. (2026), dengue hotspot forecasting and spreading network recognition, WWW '26; data from the authors' GitHub repository: [https://github.com/lphuang2022/dengue-hotspot-forecasting-and-spreading-network-recognition](https://github.com/lphuang2022/dengue-hotspot-forecasting-and-spreading-network-recognition).
