@@ -143,6 +143,7 @@ GitHub Actions (`.github/workflows/`) runs on every push and pull request:
 │   └── report\_figures.py      figures for the report
 ├── evaluation/          frozen-model validation (evaluation.py) and evaluation scripts
 ├── fairness/            bias audit, with its own data copies and notebook
+├── frontend/            frontend of app built using streamlit
 ├── modelling/           from-scratch models, tuning, validation, 2020 test 
 ├── results/             tables and figures produced by the code
 ├── tests/               pytest suite run by CI (see Tests)
