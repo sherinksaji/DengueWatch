@@ -69,8 +69,7 @@ python data\_engineering/geo\_pipeline.py --localities data\_engineering/data/hu
 **Run the API:**
 
 ```bash
-docker build -t denguewatch-api .
-docker run -p 8000:8000 denguewatch-api
+python -m uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
 # then open http://localhost:8000/docs, or:
 curl "http://localhost:8000/predict?target\_week=2020-03-23"
 ```
