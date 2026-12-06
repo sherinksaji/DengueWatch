@@ -20,7 +20,7 @@ The map and audit pages read files in the repo; they do not need the API.
 
 From the repository root, with the packages in `requirements.txt` installed:
 
-1. Start the API (either way):
+1. Start the API:
    ```bash
    python -m uvicorn api.main:app --port 8000
    ```
@@ -30,13 +30,7 @@ From the repository root, with the packages in `requirements.txt` installed:
    ```
 3. Open http://localhost:8501 and pick a Monday between 23 Mar and 13 Jul 2020.
 
-If the API runs somewhere else (for example the AWS deployment), point the dashboard at it:
 
-```bash
-DENGUEWATCH_API_URL=http://<api-host>/predict streamlit run front-end/app.py
-```
-
-On Windows (Anaconda Prompt): `set DENGUEWATCH_API_URL=http://<api-host>/predict` before `streamlit run`.
 
 ## Tests
 
