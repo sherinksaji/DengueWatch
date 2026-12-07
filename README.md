@@ -6,7 +6,7 @@
 
 Each week, DengueWatch ranks Singapore's 35 residential planning areas by their risk of becoming a **new** dengue hotspot next week (3 or more case locations, after three quiet weeks), so that a fixed budget of **5 inspection alerts a week** goes where it is most likely to matter.
 
-📄 **Report:** submitted separately to the course · 💾 **Data:** in this repository; see [`data/README.md`](data/README.md)
+📄 **Report:** submitted separately to the course · **Live dashboard:** [AWS deployment](http://denguewatch-dev.eba-bga2gtar.ap-southeast-1.elasticbeanstalk.com/) · 💾 **Data:** in this repository; see [`data/README.md`](data/README.md)
 
 \---
 
@@ -33,11 +33,11 @@ raw listings ──► data\_engineering/ ──► data/area\_week\_\*.csv ─�
                                                                                      └──► fairness/ (bias audit)
 ```
 
-1. **Data engineering** (`data\_engineering/`): places each listed case location in its URA planning area, counts locations per area per week, and labels hotspots.
-2. **Features** (`data\_engineering/features.py`): 11 inputs built the same way for training and serving: this week's and the last four weeks' case locations, hotspot status 3 and 4 weeks ago, distance to the nearest hotspot, number of hot neighbouring areas, and time of year.
+1. **Data engineering** (`data_engineering/`): places each listed case location in its URA planning area, counts locations per area per week, and labels hotspots.
+2. **Features** (`data_engineering/features.py`): 11 inputs built the same way for training and serving: this week's and the last four weeks' case locations, hotspot status 3 and 4 weeks ago, distance to the nearest hotspot, number of hot neighbouring areas, and time of year.
 3. **Modelling** (`modelling/`): logistic regression, weighted logistic regression, a decision tree, a random forest and gradient boosting, all written from scratch in NumPy. Trained on 2014–17, compared on 2018–19, and the chosen random forest frozen in `artifacts/` before a single run on 2020.
 4. **Serving** (`api/`): a FastAPI service that returns the week's top-5 alerts, packaged with Docker.
-5. **Evaluation and monitoring** (`evaluation/`, `drift\_analysis.py`): reproduces the frozen model's validation results and measures drift against 2014–17.
+5. **Evaluation and monitoring** (`evaluation/`, `drift_analysis.py`): reproduces the frozen model's validation results and measures drift against 2014–17.
 6. **Fairness** (`fairness/`): bias audit of recall by URA region, past dengue burden and HDB estate type.
 7. **Frontend** See frontend read me:  https://github.com/sherinksaji/DengueWatch/tree/main/front-end 
 
@@ -55,24 +55,26 @@ pip install pytest
 python -m pytest -q tests          # data, features, models, API, bias audit (see Tests below)
 ```
 
-**Walk through the data pipeline:** open `data\_engineering/01\_data\_engineering\_pipeline.ipynb` and *Run All*. It rebuilds both area-week tables from the raw files, checks them against the saved tables, rebuilds the 11 features and confirms they match the frozen model.
+**Walk through the data pipeline:** open `data_engineering/01_data_engineering_pipeline.ipynb` and *Run All*. It rebuilds both area-week tables from the raw files, checks them against the saved tables, rebuilds the 11 features and confirms they match the frozen model.
 
-**Reproduce the modelling results:** open `modelling/\[notebook].ipynb` and *Run All*. It trains the five from-scratch models on 2014–17, compares them on 2018–19, saves the frozen model to `artifacts/`, and runs the single 2020 test.
+**Reproduce the modelling results:** open `modelling/02_modelling_updated.ipynb` and *Run All*. It trains the five from-scratch models on 2014–17, compares them on 2018–19, saves the frozen model to `artifacts/`, and runs the single 2020 test. 
+The notebook was developed in Google Colab; URL: https://drive.google.com/drive/folders/1sxq0tMLl-qkQabVwuWijMLiZcnapZNti?usp=drive_link
 
 **Rebuild the area-week tables from the command line:**
 
 ```bash
-python data\_engineering/geo\_pipeline.py --localities data\_engineering/data/sgcharts\_weekly.csv --out results/maps
-python data\_engineering/geo\_pipeline.py --localities data\_engineering/data/huang2020\_for\_pipeline.csv --out results/maps\_2020
-# copy each results/.../area\_week.csv to data/area\_week\_sgcharts.csv and data/area\_week\_2020.csv
+python data_engineering/geo_pipeline.py --localities data_engineering/data/sgcharts_weekly.csv --out results/maps
+python data_engineering/geo_pipeline.py --localities data_engineering/data/huang2020_for_pipeline.csv --out results/maps_2020
+# copy each results/.../area_week.csv to data/area_week_sgcharts.csv and data/area_week_2020.csv
 ```
 
 **Run the API:**
+```
 
 ```bash
 python -m uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
 # then open http://localhost:8000/docs, or:
-curl "http://localhost:8000/predict?target\_week=2020-03-23"
+curl "http://localhost:8000/predict?target_week=2020-03-23"
 ```
 
 Without Docker: `python -m uvicorn api.main:app --port 8000`.
@@ -104,8 +106,7 @@ Without Docker: `python -m uvicorn api.main:app --port 8000`.
    
 ## Tests
 
-`python -m pytest -q tests` runs the test suite in `tests/`; CI runs it on every push and pull request.
-
+`python -m pytest -q tests` runs the test suite in `tests/`; CI runs it on every push and pull request. The 17 bias-audit tests in `fairness/` are run separately with `python -m pytest fairness/test_bias_audit.py`.
 |File|What it checks|
 |-|-|
 |`test\_data\_engineering.py`|The data files: columns and no missing values, exactly 35 clean planning-area names, one row per area per week, Monday week starts, counts in range, hotspot = 1 exactly when there are 3 or more locations, the date range and enough weeks in each split, missing weeks kept missing (not zero), the two tables agreeing where they overlap, and `regions.csv`, `estate\_groups.csv` and the boundary file covering the same 35 areas|
@@ -115,7 +116,10 @@ Without Docker: `python -m uvicorn api.main:app --port 8000`.
 |`test\_models\_extended.py`|Edge cases for the models: invalid settings and training or prediction data (wrong shapes, NaN or infinite values, labels other than 0 and 1) are rejected; trees stop splitting at their depth and size limits; feature sampling (`sqrt`, `log2`, counts, fractions) picks the right number of features; gradient boosting stops when it no longer improves; and the regression tree, random forest and gradient boosting agree with scikit-learn on a small example|
 |`test\_sklearn\_comparison.py`|The from-scratch decision tree gives the same probabilities as scikit-learn's, and the from-scratch logistic regression classifies the same way as scikit-learn's (scikit-learn is used only in tests, never in the models)|
 |`test\_bias\_comparison.py`|The bias audit and its model-vs-rule comparison: estate labels are read correctly; the rule picks five areas a week, ties broken alphabetically, and a missing previous week is an error rather than zero; and on the real validation data, all 1,940 rows and 83 weeks carry through unchanged, the rule's picks match an independent sort, the totals are 102 new hotspots, 64 caught by the model, 58 by the rule and 28 missed by both, the 9 mainly private areas are as expected, and North-East is flagged as more than 10 points below overall recall (11 hotspots, 4 caught by each)|
-|`test\_api.py`|The API: `/health` and `/model` respond; `/predict` returns a complete, consistent response with correct alert reasons; it reproduces the frozen model's validation and 2020 test predictions; bad inputs are rejected; a week without enough history is explained|
+|`test\_api.py`|The API: `/health` responds; `/predict` returns a complete, consistent response with correct alert reasons; it reproduces the frozen model's validation and 2020 test predictions; bad inputs are rejected; a week without enough history is explained|
+| `test_frontend.py` | The Forecast page, with the API replaced by a fake answer: it shows the forecast week and the top-5 alerts in rank order, offers the 17 weeks the model can forecast, asks the API for the week chosen, shows a clear message if the API is down or rejects the week, and reads the API address from `DENGUEWATCH_API_URL` |
+| `test_frontend_pages.py` | The Hotspot map and Fairness audit pages: the map offers every 2020 week, its numbers and hotspot list match `data/area_week_2020.csv`, and every area is on the map; the audit page shows 102 new hotspots, 64 caught by the model, 58 by the rule and 28 missed by both, can be grouped three ways, flags North-East and the small groups, and shows an error message if the audit fails |
+| `fairness/test_bias_audit.py` | The bias audit pipeline (17 tests): region and estate labels are cleaned and misspellings flagged; corrupted history (duplicate weeks, non-Monday dates, negative or fractional counts) is rejected; burden uses only observed weeks; missing weeks stay Unknown; group metrics match hand calculations, and recall is reported as undefined for groups with no hotspots |
 
 ## CI/CD
 
