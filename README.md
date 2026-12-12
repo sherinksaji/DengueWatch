@@ -72,7 +72,6 @@ python data_engineering/geo_pipeline.py --localities data_engineering/data/huang
 ```
 
 ```bash
-cd api
 python -m uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
 # then open http://localhost:8000/docs, or:
 curl "http://localhost:8000/predict?target_week=2020-03-23"
@@ -92,7 +91,6 @@ Without Docker: `python -m uvicorn api.main:app --port 8000`.
 
 1. Start the API:
    ```bash
-   cd api
    python -m uvicorn api.main:app --port 8000
    ```
 2. In a second terminal, start the dashboard:
