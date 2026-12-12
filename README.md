@@ -92,6 +92,7 @@ Without Docker: `python -m uvicorn api.main:app --port 8000`.
 
 1. Start the API:
    ```bash
+   cd api
    python -m uvicorn api.main:app --port 8000
    ```
 2. In a second terminal, start the dashboard:
